@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VICTOR V1.0 — Sev Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --neon: #00ff66;
+  --neon-dim: #00cc52;
+  --neon-glow: rgba(0,255,102,0.25);
+  --neon-glow-strong: rgba(0,255,102,0.5);
+  --bg: #030608;
+  --bg2: #060d0f;
+  --bg3: #0a1318;
+  --glass: rgba(0,255,102,0.04);
+  --glass-border: rgba(0,255,102,0.15);
+  --gray: #1a2530;
+  --gray2: #243040;
+  --text: #c8d8d0;
+  --text-dim: #5a7a68;
+  --gunmetal: #1c2630;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* ─── GRID BACKGROUND ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,102,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,102,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── SCAN LINE ─── */
+body::after {
+  content: '';
+  position: fixed;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,255,102,0.4), transparent);
+  animation: scanline 6s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+@keyframes scanline {
+  0%   { top: -2px; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { top: 100vh; opacity: 0; }
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  background: rgba(3,6,8,0.85);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+}
+
+.nav-logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--neon);
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 12px var(--neon-glow-strong);
+}
+
+.nav-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+}
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--neon);
+}
+
+.pulse-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; box-shadow: 0 0 8px var(--neon); }
+  50% { opacity: 0.4; box-shadow: 0 0 3px var(--neon); }
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 7rem 2rem 4rem;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* animated corner brackets */
+.hero::before, .hero::after,
+.corner-br, .corner-bl {
+  content: '';
+  position: absolute;
+  width: 60px; height: 60px;
+  pointer-events: none;
+}
+.hero::before {
+  top: 6rem; left: 2rem;
+  border-top: 2px solid var(--neon);
+  border-left: 2px solid var(--neon);
+  box-shadow: -4px -4px 12px var(--neon-glow);
+  animation: corner-flicker 4s ease-in-out infinite;
+}
+.hero::after {
+  top: 6rem; right: 2rem;
+  border-top: 2px solid var(--neon);
+  border-right: 2px solid var(--neon);
+  box-shadow: 4px -4px 12px var(--neon-glow);
+  animation: corner-flicker 4s ease-in-out infinite 0.5s;
+}
+.corner-br {
+  bottom: 2rem; right: 2rem;
+  border-bottom: 2px solid var(--neon);
+  border-right: 2px solid var(--neon);
+  box-shadow: 4px 4px 12px var(--neon-glow);
+  animation: corner-flicker 4s ease-in-out infinite 1s;
+}
+.corner-bl {
+  bottom: 2rem; left: 2rem;
+  border-bottom: 2px solid var(--neon);
+  border-left: 2px solid var(--neon);
+  box-shadow: -4px 4px 12px var(--neon-glow);
+  animation: corner-flicker 4s ease-in-out infinite 1.5s;
+}
+@keyframes corner-flicker {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.hero-eyebrow {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  color: var(--neon);
+  text-shadow: 0 0 10px var(--neon-glow-strong);
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+.hero-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(0,255,102,0.2), 0 0 80px rgba(0,255,102,0.1);
+  margin-bottom: 0.5rem;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+  opacity: 0;
+}
+
+.hero-title span {
+  color: var(--neon);
+  text-shadow: 0 0 20px var(--neon-glow-strong), 0 0 40px var(--neon-glow);
+}
+
+.hero-line {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon), transparent);
+  margin: 1.5rem auto;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+  opacity: 0;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--text);
+  max-width: 640px;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.5rem;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+  opacity: 0;
+}
+
+.hero-restricted {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: #ff4444;
+  text-shadow: 0 0 8px rgba(255,68,68,0.5);
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+  opacity: 0;
+}
+
+.cta-group {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+  opacity: 0;
+}
+
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  background: var(--neon);
+  color: #000;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  box-shadow: 0 0 30px var(--neon-glow-strong), inset 0 0 20px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: #fff;
+  box-shadow: 0 0 50px var(--neon-glow-strong), 0 0 100px var(--neon-glow);
+  transform: translateY(-2px) scale(1.02);
+}
+.btn-primary::before {
+  content: '▶';
+  font-size: 0.6rem;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  background: transparent;
+  color: var(--neon);
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--neon);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  box-shadow: 0 0 15px var(--neon-glow), inset 0 0 15px rgba(0,255,102,0.05);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background: rgba(0,255,102,0.1);
+  box-shadow: 0 0 30px var(--neon-glow-strong), inset 0 0 20px rgba(0,255,102,0.1);
+  transform: translateY(-2px);
+}
+.btn-secondary::before {
+  content: '↓';
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── HERO METRICS BAR ─── */
+.metrics-bar {
+  display: flex;
+  gap: 0; 
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+  margin-top: 4rem;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  animation: fadeUp 0.8s ease 1s forwards;
+  opacity: 0;
+}
+.metric-item {
+  flex: 1;
+  min-width: 150px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  border-right: 1px solid var(--glass-border);
+  position: relative;
+  overflow: hidden;
+}
+.metric-item:last-child { border-right: none; }
+.metric-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.metric-item:hover::after { transform: scaleX(1); }
+.metric-val {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--neon);
+  text-shadow: 0 0 15px var(--neon-glow-strong);
+  display: block;
+}
+.metric-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  display: block;
+  margin-top: 0.3rem;
+}
+
+/* ─── SECTION BASE ─── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 2rem;
+}
+
+.section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  color: var(--neon);
+  text-shadow: 0 0 8px var(--neon-glow);
+  display: block;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.section-title em {
+  font-style: normal;
+  color: var(--neon);
+  text-shadow: 0 0 15px var(--neon-glow-strong);
+}
+
+.section-desc {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 3.5rem;
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+
+.divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon), transparent);
+  margin: 1.25rem auto 2rem;
+}
+
+/* ─── FEATURES GRID ─── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5px;
+  max-width: 1200px;
+  margin: 0 auto;
+  border: 1px solid var(--glass-border);
+}
+
+.feature-card {
+  background: var(--glass);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(4px);
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+.feature-card:hover {
+  background: rgba(0,255,102,0.06);
+}
+.feature-card:hover::before { transform: scaleX(1); }
+
+.feature-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(0,255,102,0.08);
+}
+
+.feat-icon {
+  width: 50px; height: 50px;
+  border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+  position: relative;
+  font-size: 1.3rem;
+  color: var(--neon);
+  box-shadow: 0 0 15px var(--neon-glow);
+}
+
+.feat-icon svg {
+  width: 24px; height: 24px;
+  stroke: var(--neon);
+  fill: none;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 4px var(--neon));
+}
+
+.feat-num {
+  position: absolute;
+  top: -8px; right: -8px;
+  width: 18px; height: 18px;
+  background: var(--neon);
+  color: #000;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.55rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.feat-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--neon);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 0 8px var(--neon-glow);
+}
+
+.feat-body {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-dim);
+  font-weight: 300;
+}
+
+.feat-tag {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--glass-border);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+}
+
+/* ─── SPECS SECTION ─── */
+.specs-section {
+  background: var(--bg2);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.spec-card {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  padding: 2.5rem 2rem;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.spec-card:hover {
+  border-color: rgba(0,255,102,0.35);
+  box-shadow: 0 0 40px var(--neon-glow);
+  transform: translateY(-4px);
+}
+
+.spec-badge {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  background: var(--neon);
+  color: #000;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin-bottom: 1.5rem;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.spec-badge.ghost {
+  background: transparent;
+  color: var(--neon);
+  border: 1px solid var(--neon);
+}
+
+.spec-mode {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+.spec-res {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--neon);
+  text-shadow: 0 0 20px var(--neon-glow-strong);
+  margin-bottom: 1.5rem;
+  display: block;
+  letter-spacing: 0.05em;
+}
+
+.spec-rows {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.spec-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.spec-row::before {
+  content: '//';
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--neon);
+  flex-shrink: 0;
+}
+
+/* ─── TRUST SECTION ─── */
+.trust-section { background: var(--bg); }
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.trust-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.trust-card:hover {
+  border-color: rgba(0,255,102,0.3);
+  box-shadow: 0 0 30px var(--neon-glow);
+}
+
+.trust-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--neon);
+  box-shadow: 0 0 10px var(--neon);
+}
+
+.trust-icon-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.trust-icon {
+  width: 44px; height: 44px;
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  color: var(--neon);
+}
+
+.trust-icon svg {
+  width: 22px; height: 22px;
+  stroke: var(--neon);
+  fill: none;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 4px var(--neon));
+}
+
+.trust-org {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--neon);
+  letter-spacing: 0.1em;
+}
+
+.trust-detail {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  font-weight: 300;
+}
+
+.trust-stamp {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  border: 1px solid var(--glass-border);
+  padding: 0.4rem 0.8rem;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  position: relative;
+  z-index: 1;
+  background: var(--bg2);
+  border-top: 1px solid var(--glass-border);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--neon);
+  text-shadow: 0 0 20px var(--neon-glow-strong);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+}
+
+.footer-acronym {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+}
+
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+  margin: 1.5rem 0;
+}
+
+.footer-copy {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--text-dim);
+}
+
+.footer-copy strong {
+  color: #ff4444;
+  text-shadow: 0 0 6px rgba(255,68,68,0.4);
+  font-weight: 400;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--neon-dim);
+  box-shadow: 0 0 8px var(--neon-glow);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.25rem; }
+  section { padding: 4rem 1.25rem; }
+  .features-grid { grid-template-columns: 1fr; gap: 1px; }
+  .cta-group { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 280px; justify-content: center; }
+  .metrics-bar { flex-direction: row; }
+  .metric-item { border-right: none; border-bottom: 1px solid var(--glass-border); }
+}
+
+/* ─── TERMINAL BLINK ─── */
+.blink {
+  animation: blink 1.2s step-end infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ─── COUNTER ANIMATION ─── */
+.count-up { display: inline; }
+
+/* ─── GLITCH ─── */
+.glitch {
+  position: relative;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: var(--neon);
+}
+.glitch::before {
+  animation: glitch1 6s ease-in-out infinite;
+  clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+  color: #00ffff;
+  text-shadow: none;
+}
+.glitch::after {
+  animation: glitch2 6s ease-in-out infinite 0.3s;
+  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  color: #ff00ff;
+  text-shadow: none;
+}
+@keyframes glitch1 {
+  0%,90%,100% { transform: translate(0); opacity: 0; }
+  92% { transform: translate(-3px, 1px); opacity: 0.7; }
+  96% { transform: translate(2px, -1px); opacity: 0.5; }
+}
+@keyframes glitch2 {
+  0%,90%,100% { transform: translate(0); opacity: 0; }
+  91% { transform: translate(3px, -1px); opacity: 0.7; }
+  95% { transform: translate(-2px, 1px); opacity: 0.5; }
+}
+
+/* Data stream decoration */
+.data-stream {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: rgba(0,255,102,0.15);
+  text-align: center;
+  margin: 1rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: stream 12s linear infinite;
+}
+@keyframes stream {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Animated scanning ring in hero */
+.scan-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(0,255,102,0.1);
+  pointer-events: none;
+}
+.ring1 {
+  width: 600px; height: 600px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ringPulse 4s ease-in-out infinite;
+}
+.ring2 {
+  width: 900px; height: 900px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ringPulse 4s ease-in-out infinite 1.3s;
+}
+.ring3 {
+  width: 1200px; height: 1200px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ringPulse 4s ease-in-out infinite 2.6s;
+}
+@keyframes ringPulse {
+  0% { border-color: rgba(0,255,102,0.12); transform: translate(-50%, -50%) scale(0.95); }
+  50% { border-color: rgba(0,255,102,0.05); transform: translate(-50%, -50%) scale(1); }
+  100% { border-color: rgba(0,255,102,0.12); transform: translate(-50%, -50%) scale(0.95); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <div class="nav-logo">SEV GROUP</div>
+    <div class="nav-badge">CLASSIFIED SYSTEM // AUTHORIZED PERSONNEL ONLY</div>
+  </div>
+  <div class="nav-status">
+    <div class="pulse-dot"></div>
+    SYSTEM ONLINE
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="corner-br"></div>
+  <div class="corner-bl"></div>
+  <div class="scan-ring ring1"></div>
+  <div class="scan-ring ring2"></div>
+  <div class="scan-ring ring3"></div>
+
+  <div class="data-stream">
+    [SYS] INITIALIZING THERMAL PIPELINE... LOADING VISUAL ANALYSIS ENGINE... NODE AUTHENTICATION: OK... 
+    THREAT MODEL v4.2 ACTIVE... RTSP://0.0.0.0:8554 CONNECTED... LICENSE VALID... READY.
+  </div>
+
+  <p class="hero-eyebrow">SEV GROUP — RESTRICTED PROPRIETARY SYSTEM // BUILD 2026.05</p>
+
+  <h1 class="hero-title glitch" data-text="VICTOR V1.0">
+    <span>VICTOR</span> V1.0
+  </h1>
+
+  <p class="hero-eyebrow" style="letter-spacing:0.25em; font-size:0.7rem; color:#5a7a68; margin-bottom:1rem;">
+    VIGILANT INTEGRATED CONCEALED THREAT OBSERVATION &amp; RECOGNITION
+  </p>
+
+  <div class="hero-line"></div>
+
+  <p class="hero-sub">
+    Advanced Embodied AI and Thermal Analysis Pipeline for High-Security Environments.
+  </p>
+  <p class="hero-restricted">⬛ RESTRICTED PROPRIETARY SYSTEM — UNAUTHORIZED ACCESS IS A FEDERAL OFFENSE ⬛</p>
+
+  <div class="cta-group">
+    <a href="https://www.shopier.com/loftustore/46823815" target="_blank" rel="noopener noreferrer" class="btn-primary">
+      Buy License Code
+    </a>
+    <a href="https://drive.google.com/file/d/1dPeuq3qyClS4GEERJveWlLb0rCG3JTFz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+      Download VICTOR
+    </a>
+  </div>
+
+  <div class="metrics-bar">
+    <div class="metric-item">
+      <span class="metric-val" id="m1">99.7<span class="blink">%</span></span>
+      <span class="metric-label">DETECTION ACCURACY</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-val">~12ms</span>
+      <span class="metric-label">INFERENCE LATENCY</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-val">24/7</span>
+      <span class="metric-label">AUTONOMOUS OPS</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-val">2K+</span>
+      <span class="metric-label">THREAT SIGNATURES</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <span class="section-label">// CORE CAPABILITIES</span>
+  <h2 class="section-title">OPERATIONAL <em>FEATURE SET</em></h2>
+  <div class="divider"></div>
+  <p class="section-desc">
+    VICTOR V1.0 integrates a multi-modal sensor fusion pipeline, combining thermal infrared with visual spectrum data to deliver sub-second threat classification in any lighting condition.
+  </p>
+
+  <div class="features-grid">
+
+    <div class="feature-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path d="M5.22 5.22l2.12 2.12M16.66 16.66l2.12 2.12M5.22 18.78l2.12-2.12M16.66 7.34l2.12-2.12"/></svg>
+        <div class="feat-num">01</div>
+      </div>
+      <div class="feat-title">THERMAL ANOMALY ISOLATION</div>
+      <p class="feat-body">High-frequency adaptive thresholding algorithms identify concealed objects by detecting infrared signature deviations beyond ambient variance. Operates across full environmental temperature ranges.</p>
+      <span class="feat-tag">ADAPTIVE THRESHOLD // IR-FUSION</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 7h10M7 11h6"/></svg>
+        <div class="feat-num">02</div>
+      </div>
+      <div class="feat-title">DYNAMIC RESOLUTION SCALING</div>
+      <p class="feat-body">On-the-fly computational load balancing redistributes GPU/CPU resources in real-time, maintaining maximum throughput. Seamlessly degrades resolution to preserve detection speed on constrained hardware.</p>
+      <span class="feat-tag">LOAD BALANCING // ADAPTIVE SCALE</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/><line x1="12" y1="15" x2="12" y2="17"/></svg>
+        <div class="feat-num">03</div>
+      </div>
+      <div class="feat-title">HARDWARE NODE-LOCKING</div>
+      <p class="feat-body">Enterprise-grade, time-bombed proprietary license protection binds each installation to unique hardware fingerprints. License validity is enforced at runtime with cryptographic challenge-response authentication.</p>
+      <span class="feat-tag">HWID LOCK // TIME-BOMB // CRYPTO AUTH</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/><circle cx="5" cy="12" r="2"/></svg>
+        <div class="feat-num">04</div>
+      </div>
+      <div class="feat-title">ZERO-LATENCY PIPELINE</div>
+      <p class="feat-body">TCP-forced RTSP stream ingestion combined with HTML5 Canvas hardware-accelerated rendering ensures minimal frame buffer delay. Achieves sub-frame processing for real-time threat annotation overlays.</p>
+      <span class="feat-tag">TCP-RTSP // HTML5 CANVAS // SUB-FRAME</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- TECH SPECS -->
+<section class="specs-section">
+  <span class="section-label">// DEPLOYMENT CONFIGURATIONS</span>
+  <h2 class="section-title">EDGE <em>COMPUTE PROFILES</em></h2>
+  <div class="divider"></div>
+  <p class="section-desc">
+    Two battle-tested operational profiles optimized for divergent deployment contexts — from high-security control rooms to ruggedized edge nodes in the field.
+  </p>
+
+  <div class="specs-grid">
+    <div class="spec-card">
+      <div class="spec-badge">◆ STANDARD MODE</div>
+      <div class="spec-mode">Full-Resolution</div>
+      <span class="spec-res">720p</span>
+      <p style="font-size:0.9rem; color:var(--text-dim); line-height:1.6;">
+        Maximum visual fidelity for primary command installations. Delivers highest pixel-density threat data for precision analysis and documentation.
+      </p>
+      <ul class="spec-rows">
+        <li class="spec-row">Intel Core i5 / AMD Ryzen 5 or higher</li>
+        <li class="spec-row">8 GB RAM minimum, 16 GB recommended</li>
+        <li class="spec-row">GPU-accelerated Canvas rendering</li>
+        <li class="spec-row">Full thermal + visual fusion pipeline</li>
+        <li class="spec-row">Multi-stream monitoring support</li>
+        <li class="spec-row">Max pixel-density threat classification</li>
+      </ul>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-badge ghost">◇ PERFORMANCE MODE</div>
+      <div class="spec-mode">Edge-Optimized</div>
+      <span class="spec-res">360p</span>
+      <p style="font-size:0.9rem; color:var(--text-dim); line-height:1.6;">
+        Designed for constrained edge environments. Achieves full real-time detection accuracy with dramatically reduced computational overhead.
+      </p>
+      <ul class="spec-rows">
+        <li class="spec-row">Intel Core i3 / ARM Cortex-A76+</li>
+        <li class="spec-row">Raspberry Pi 5 (8 GB) fully supported</li>
+        <li class="spec-row">4 GB RAM sufficient for deployment</li>
+        <li class="spec-row">Optimized lightweight inference engine</li>
+        <li class="spec-row">Battery &amp; PoE power compatible</li>
+        <li class="spec-row">Covert portable installation-ready</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / IP -->
+<section class="trust-section">
+  <span class="section-label">// INTELLECTUAL PROPERTY & REGISTRATION</span>
+  <h2 class="section-title">GLOBALLY <em>PROTECTED</em></h2>
+  <div class="divider"></div>
+  <p class="section-desc">
+    VICTOR V1.0 is backed by internationally recognized intellectual property protections and digital registration infrastructure, ensuring full legal enforcement of proprietary technologies.
+  </p>
+
+  <div class="trust-grid">
+    <div class="trust-card">
+      <div class="trust-icon-wrap">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        </div>
+        <div class="trust-org">CERN ZENODO INFRASTRUCTURE</div>
+      </div>
+      <p class="trust-detail">
+        Global digital registration of VICTOR V1.0 source architecture, model weights, and threat detection methodology via CERN's Zenodo open repository infrastructure. Timestamped DOI-assigned records establish immutable prior art with international legal standing.
+      </p>
+      <span class="trust-stamp">DOI REGISTERED // CERN.CH // OPEN SCIENCE</span>
+    </div>
+
+    <div class="trust-card">
+      <div class="trust-icon-wrap">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="trust-org">TÜRK PATENT VE MARKA KURUMU</div>
+      </div>
+      <p class="trust-detail">
+        Full national intellectual property protection secured through the Turkish Patent and Trademark Office (TÜRKPATENT). Software architecture, thermal analysis methodology, and the VICTOR trademark are protected under Turkish IP law with pending international extension.
+      </p>
+      <span class="trust-stamp">TURKPATENT // NATIONAL IP // TR-PROTECTED</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VICTOR V1.0</div>
+  <div class="footer-acronym">
+    VIGILANT INTEGRATED CONCEALED THREAT OBSERVATION &amp; RECOGNITION
+  </div>
+  <div style="font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:0.2em; color:var(--text-dim); margin-bottom:1.5rem;">
+    A SEV GROUP AUTONOMOUS SYSTEMS PRODUCT
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">
+    COPYRIGHT © 2026 SEV GROUP. ALL RIGHTS RESERVED. &nbsp;|&nbsp;
+    <strong>RESTRICTED SYSTEM</strong> &nbsp;|&nbsp;
+    UNAUTHORIZED USE, REPRODUCTION, OR DISTRIBUTION IS STRICTLY PROHIBITED.
+  </p>
+  <div class="footer-divider"></div>
+  <div style="display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; margin-top:0.5rem;">
+    <a href="https://www.shopier.com/loftustore/46823815" target="_blank" rel="noopener noreferrer"
+       style="font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:0.2em; color:var(--neon); text-decoration:none;">
+      ACQUIRE LICENSE
+    </a>
+    <a href="https://drive.google.com/file/d/1dPeuq3qyClS4GEERJveWlLb0rCG3JTFz/view?usp=sharing" target="_blank" rel="noopener noreferrer"
+       style="font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:0.2em; color:var(--text-dim); text-decoration:none;">
+      DOWNLOAD BINARY
+    </a>
+  </div>
+</footer>
+
+<script>
+// Intersection observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting) {
+      el.target.style.opacity = '1';
+      el.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feature-card, .spec-card, .trust-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+
+// Stagger feature cards
+document.querySelectorAll('.feature-card').forEach((el, i) => {
+  el.style.transitionDelay = `${i * 0.12}s`;
+});
+
+// Mouse parallax on rings
+document.addEventListener('mousemove', (e) => {
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  const dx = (e.clientX - cx) / cx;
+  const dy = (e.clientY - cy) / cy;
+  document.querySelectorAll('.scan-ring').forEach((ring, i) => {
+    const factor = (i + 1) * 10;
+    ring.style.transform = `translate(calc(-50% + ${dx * factor}px), calc(-50% + ${dy * factor}px))`;
+  });
+});
+
+// Animated number counter for metrics
+function countUp(el, target, suffix, decimals) {
+  const duration = 2000;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = Math.min(now - start, duration);
+    const progress = elapsed / duration;
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = (target * eased).toFixed(decimals);
+    el.textContent = current + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// Trigger counter when hero is visible
+const heroObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => countUp(document.getElementById('m1'), 99.7, '%', 1), 1000);
+      heroObs.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+heroObs.observe(document.querySelector('.hero'));
+
+// Typing effect for data stream 
+const stream = document.querySelector('.data-stream');
+const messages = [
+  '[SYS] INITIALIZING THERMAL PIPELINE... LOADING VISUAL ANALYSIS ENGINE... NODE AUTHENTICATION: OK... THREAT MODEL v4.2 ACTIVE... RTSP://0.0.0.0:8554 CONNECTED... LICENSE VALID... READY.',
+  '[SEC] SCANNING INFRARED SPECTRUM: 8μm–14μm... OBJECT ISOLATION ACTIVE... CONCEALMENT DETECTION: ARMED... PERIMETER WATCH: ENGAGED.',
+  '[NET] TCP STREAM BUFFER: 0ms... CANVAS RENDER: HARDWARE ACCELERATED... FRAME PIPELINE: LOCKED... ANALYSIS CORES: 8/8 ACTIVE.',
+];
+let msgIdx = 0;
+setInterval(() => {
+  msgIdx = (msgIdx + 1) % messages.length;
+  stream.textContent = messages[msgIdx];
+}, 8000);
+</script>
+</body>
+</html>
